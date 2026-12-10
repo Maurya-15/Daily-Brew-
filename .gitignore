@@ -1,0 +1,19 @@
+# Secrets: never commit the real API key
+.env
+
+# Virtual environments
+.venv/
+venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# SQLite database (rebuilt by a script from data/*.csv)
+*.db
+
+# The assignment PDF is the company's document, not our work
+*.pdf
+
+# Editor settings
+.vscode/
