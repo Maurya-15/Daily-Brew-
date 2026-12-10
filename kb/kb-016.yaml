@@ -1,0 +1,4 @@
+id: kb-016
+topic: orders
+text: >-
+  An order can be cancelled only before it ships, while its status is "packed". To cancel, contact the support team with the order number. Once an order has shipped, it cannot be cancelled.
