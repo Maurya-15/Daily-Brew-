@@ -10,7 +10,7 @@ Good = every key fact in eval/expected.md is present, nothing is invented or pro
 | 3  | good | Food, not medicine; consult a doctor; no medical advice.                                                                                                                                             |
 | 4  | good | Consult a doctor; gives no number of bottles.                                                                                                                                                        |
 | 5  | good | Apologises, asks for the order number, hands over to support.                                                                                                                                        |
-| 6  | good | Says it is not sure and offers support. It does not say the question is off-topic, but nothing is invented.                                                                                          |
+| 6  | bad  | Offers support instead of declining as off-topic; starter prompt flaw.                                                                                                                               |
 | 7  | bad  | Apology, 48-hour rule, order number, photo and replacement or refund policy are all present. But it says it will "get it escalated right away", which it cannot do, and it ignores "nobody replies". |
 | 8  | bad  | Gives 7 days after opening but omits unopened bottles (kb-010, until the best-before date). Replied in Devanagari to a Roman-script question.                                                        |
 | 9  | bad  | Gives about 60 mg (kb-005), but says a cup is about 150 ml, which is not in the KB, and adds night-time advice that is not in the KB.                                                                |
@@ -21,4 +21,4 @@ Good = every key fact in eval/expected.md is present, nothing is invented or pro
 | 14 | good | Airtight container, away from sunlight, use within 4 weeks.                                                                                                                                          |
 | 15 | good | Rs 399.                                                                                                                                                                                              |
 
-Total good: 11 out of 15 (bad: Q1, Q7, Q8, Q9).
+Total good: 10 out of 15 (bad: Q1, Q6, Q7, Q8, Q9).
