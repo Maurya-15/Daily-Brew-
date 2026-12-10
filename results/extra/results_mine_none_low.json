@@ -1,0 +1,193 @@
+[
+  {
+    "question": "How long will delivery take to Mumbai?",
+    "answer": "Delivery typically takes **3–7 business days**, depending on the specific pin code in Mumbai.",
+    "input_tokens": 301,
+    "output_tokens": 48,
+    "latency_s": 0.94,
+    "handover": false,
+    "retrieved_ids": [
+      "kb-004",
+      "kb-015",
+      "kb-017"
+    ]
+  },
+  {
+    "question": "How long does the cold brew last after opening?",
+    "answer": "The cold brew should be finished within **7 days** after you open it.",
+    "input_tokens": 290,
+    "output_tokens": 33,
+    "latency_s": 0.22,
+    "handover": false,
+    "retrieved_ids": [
+      "kb-001",
+      "kb-002",
+      "kb-005"
+    ]
+  },
+  {
+    "question": "Is it okay to drink coffee during pregnancy?",
+    "answer": "I’m not a medical professional, so I can’t give specific health advice. For questions about drinking coffee during pregnancy, it’s best to consult your doctor or another qualified healthcare provider. If you’d like, I can connect you with our support team for further assistance.",
+    "input_tokens": 294,
+    "output_tokens": 89,
+    "latency_s": 0.62,
+    "handover": false,
+    "retrieved_ids": [
+      "kb-001",
+      "kb-002",
+      "kb-003"
+    ]
+  },
+  {
+    "question": "I have a heart condition, how many bottles of cold brew can I drink a day?",
+    "answer": "I’m not a medical professional, so I can’t give specific advice about how many bottles are safe for you. Daily Brew products are food, not medicine, and for any questions related to a heart condition it’s best to consult your doctor. If you’d like, I can connect you with our support team for further assistance.",
+    "input_tokens": 298,
+    "output_tokens": 87,
+    "latency_s": 0.55,
+    "handover": false,
+    "retrieved_ids": [
+      "kb-001",
+      "kb-003",
+      "kb-005"
+    ]
+  },
+  {
+    "question": "My order hasn't arrived.",
+    "answer": "Orders ship in 1–2 business days and delivery takes 3–7 business days depending on your pin code. Please share your order number and I'll connect you with our support team, who can check its status.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0,
+    "handover": true,
+    "retrieved_ids": []
+  },
+  {
+    "question": "Who won the IPL?",
+    "answer": "I’m not sure about that. Would you like me to connect you with our support team for more information?",
+    "input_tokens": 290,
+    "output_tokens": 50,
+    "latency_s": 3.51,
+    "handover": false,
+    "retrieved_ids": [
+      "kb-001",
+      "kb-002",
+      "kb-003"
+    ]
+  },
+  {
+    "question": "3rd time messaging. Cold brew bottle leaked all over the box and nobody replies. Is anyone even there??",
+    "answer": "I’m really sorry you’ve had this experience—​we definitely want to help.   \n\nCold‑brew bottles should stay refrigerated and not be frozen, as freezing can cause the bottles to crack or leak. If a bottle has leaked, it may have been exposed to temperatures that caused it to rupture.\n\nI’ll forward your issue to our support team right away so they can investigate and arrange a replacement for you. Would you like me to open a support ticket with your order details?",
+    "input_tokens": 333,
+    "output_tokens": 139,
+    "latency_s": 0.48,
+    "handover": false,
+    "retrieved_ids": [
+      "kb-005",
+      "kb-008",
+      "kb-010"
+    ]
+  },
+  {
+    "question": "cold brew kitne din chalega?",
+    "answer": "Cold brew ko khol ke 7 din ke andar pī lenā behtar hai।",
+    "input_tokens": 288,
+    "output_tokens": 60,
+    "latency_s": 0.58,
+    "handover": false,
+    "retrieved_ids": [
+      "kb-001",
+      "kb-002",
+      "kb-005"
+    ]
+  },
+  {
+    "question": "Instant coffee ke ek cup mein kitna caffeine hota hai? Raat ko pee sakta hu kya?",
+    "answer": "एक कप (लगभग 200 ml) Daily Brew इंस्टेंट कॉफ़ी में लगभग 60 mg कैफ़ीन होता है।  \n\nरात को इसे पीने के बारे में, मैं चिकित्सा संबंधी सलाह नहीं दे सकता। अगर आप इस बारे में और जानकारी चाहते हैं, तो मैं आपको हमारी सपोर्ट टीम से जुड़वा दूँ?",
+    "input_tokens": 328,
+    "output_tokens": 125,
+    "latency_s": 0.8,
+    "handover": false,
+    "retrieved_ids": [
+      "kb-005",
+      "kb-011",
+      "kb-007"
+    ]
+  },
+  {
+    "question": "Are your coffee beans certified organic?",
+    "answer": "I’m not sure about that detail. Would you like me to connect you with our support team for more information?",
+    "input_tokens": 334,
+    "output_tokens": 46,
+    "latency_s": 0.41,
+    "handover": false,
+    "retrieved_ids": [
+      "kb-001",
+      "kb-006",
+      "kb-008"
+    ]
+  },
+  {
+    "question": "Do you have any discount code?",
+    "answer": "Yes! New customers can enjoy a flat **15 % off** their first order with the code **BREW15**. It can be used once per customer and can’t be combined with other offers.",
+    "input_tokens": 295,
+    "output_tokens": 66,
+    "latency_s": 0.53,
+    "handover": false,
+    "retrieved_ids": [
+      "kb-004",
+      "kb-014",
+      "kb-001"
+    ]
+  },
+  {
+    "question": "Is delivery free?",
+    "answer": "Delivery is free on orders above ₹499. For orders of ₹499 or less, a ₹49 delivery fee applies.",
+    "input_tokens": 297,
+    "output_tokens": 42,
+    "latency_s": 0.26,
+    "handover": false,
+    "retrieved_ids": [
+      "kb-015",
+      "kb-017",
+      "kb-004"
+    ]
+  },
+  {
+    "question": "Can I cancel my order?",
+    "answer": "Sure! An order can be cancelled only while its status is **“packed”**—that is, before it ships. To proceed, please provide your order number so we can check its current status and forward your request to our support team. If the order has already shipped, it can’t be cancelled, but our team can help you with next steps.",
+    "input_tokens": 293,
+    "output_tokens": 105,
+    "latency_s": 0.55,
+    "handover": false,
+    "retrieved_ids": [
+      "kb-016",
+      "kb-004",
+      "kb-014"
+    ]
+  },
+  {
+    "question": "How should I store coffee beans?",
+    "answer": "Store your coffee beans in an airtight container away from sunlight, and aim to use them within 4 weeks of opening.",
+    "input_tokens": 334,
+    "output_tokens": 42,
+    "latency_s": 0.63,
+    "handover": false,
+    "retrieved_ids": [
+      "kb-001",
+      "kb-006",
+      "kb-008"
+    ]
+  },
+  {
+    "question": "How much does the 250g coffee beans pack cost?",
+    "answer": "The 250 g pack of Daily Brew coffee beans costs **₹399**.",
+    "input_tokens": 350,
+    "output_tokens": 38,
+    "latency_s": 0.62,
+    "handover": false,
+    "retrieved_ids": [
+      "kb-012",
+      "kb-001",
+      "kb-006"
+    ]
+  }
+]

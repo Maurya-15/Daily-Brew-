@@ -1,0 +1,9 @@
+handover | Where is my order DB10231?
+handover | I haven't received my order yet
+handover | Mera order kab aayega?
+handover | Can you track my order please?
+no | Can I cancel order DB10231?
+no | How long does delivery take?
+no | DB10231
+no | Do you deliver on Sundays?
+no | Can I change the address on my order?

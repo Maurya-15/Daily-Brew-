@@ -1,0 +1,23 @@
+{
+  "_note": "Design for the Dubai bonus. Nothing reads this file yet, and the KB has not been split: today all entries are in kb/. The kb/shared, kb/in and kb/ae folders are the planned layout, not existing folders.",
+  "IN": {
+    "name": "India",
+    "currency": "INR",
+    "timezone": "Asia/Kolkata",
+    "languages": ["en", "hi-Latn"],
+    "dispatch_days": [1, 2],
+    "delivery_days": [3, 7],
+    "kb_folders": ["kb/shared", "kb/in"]
+  },
+  "AE": {
+    "name": "United Arab Emirates (Dubai)",
+    "currency": "AED",
+    "timezone": "Asia/Dubai",
+    "languages": ["en", "ar"],
+    "dispatch_days": [1, 2],
+    "delivery_days": [2, 4],
+    "delivery_times_are_placeholders": true,
+    "_placeholder_note": "AE dispatch_days and delivery_days are made-up placeholders, not real Daily Brew delivery times.",
+    "kb_folders": ["kb/shared", "kb/ae"]
+  }
+}

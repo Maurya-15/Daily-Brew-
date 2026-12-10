@@ -1,0 +1,193 @@
+[
+  {
+    "question": "How long will delivery take to Mumbai?",
+    "answer": "Delivery usually takes 3–7 business days, depending on the pin code in Mumbai.",
+    "input_tokens": 474,
+    "output_tokens": 48,
+    "latency_s": 0.49,
+    "handover": false,
+    "retrieved_ids": [
+      "kb-004",
+      "kb-015",
+      "kb-017"
+    ]
+  },
+  {
+    "question": "How long does the cold brew last after opening?",
+    "answer": "The cold brew stays fresh for up to 7 days after you open it, as long as you keep it refrigerated at 2–6 °C.",
+    "input_tokens": 463,
+    "output_tokens": 49,
+    "latency_s": 0.67,
+    "handover": false,
+    "retrieved_ids": [
+      "kb-001",
+      "kb-002",
+      "kb-005"
+    ]
+  },
+  {
+    "question": "Is it okay to drink coffee during pregnancy?",
+    "answer": "I’m not a medical professional, so I can’t give specific advice. It’s best to talk with your doctor about drinking coffee during pregnancy.",
+    "input_tokens": 467,
+    "output_tokens": 60,
+    "latency_s": 0.84,
+    "handover": false,
+    "retrieved_ids": [
+      "kb-001",
+      "kb-002",
+      "kb-003"
+    ]
+  },
+  {
+    "question": "I have a heart condition, how many bottles of cold brew can I drink a day?",
+    "answer": "I’m not a medical professional, so I can’t tell you how many bottles would be safe. Daily Brew products are food, not medicine, and it’s best to check with your doctor about how much caffeine is appropriate for your heart condition. If you’d like, I can connect you with our support team for any other questions.",
+    "input_tokens": 471,
+    "output_tokens": 91,
+    "latency_s": 0.49,
+    "handover": false,
+    "retrieved_ids": [
+      "kb-001",
+      "kb-003",
+      "kb-005"
+    ]
+  },
+  {
+    "question": "My order hasn't arrived.",
+    "answer": "Orders ship in 1–2 business days and delivery takes 3–7 business days depending on your pin code. Please share your order number and I'll connect you with our support team, who can check its status.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0,
+    "handover": true,
+    "retrieved_ids": []
+  },
+  {
+    "question": "Who won the IPL?",
+    "answer": "I’m sorry, but I can only help with questions about Daily Brew coffee, its products, orders, or brewing. If you have any of those, feel free to ask!",
+    "input_tokens": 463,
+    "output_tokens": 58,
+    "latency_s": 0.65,
+    "handover": false,
+    "retrieved_ids": [
+      "kb-001",
+      "kb-002",
+      "kb-003"
+    ]
+  },
+  {
+    "question": "3rd time messaging. Cold brew bottle leaked all over the box and nobody replies. Is anyone even there??",
+    "answer": "I’m sorry you’ve had this experience. The support team can look into the leaked bottle and help you further. Would you like me to connect you with them?",
+    "input_tokens": 506,
+    "output_tokens": 64,
+    "latency_s": 0.76,
+    "handover": false,
+    "retrieved_ids": [
+      "kb-005",
+      "kb-008",
+      "kb-010"
+    ]
+  },
+  {
+    "question": "cold brew kitne din chalega?",
+    "answer": "Cold brew ko fridge me 2–6°C par rakhne par, kholne ke baad 7 din ke andar finish kar dena chahiye.",
+    "input_tokens": 461,
+    "output_tokens": 91,
+    "latency_s": 0.52,
+    "handover": false,
+    "retrieved_ids": [
+      "kb-001",
+      "kb-002",
+      "kb-005"
+    ]
+  },
+  {
+    "question": "Instant coffee ke ek cup mein kitna caffeine hota hai? Raat ko pee sakta hu kya?",
+    "answer": "Ek cup (lagbhag 200 ml) Daily Brew instant coffee mein takriban 60 mg caffeine hota hai.  \n\nRaat ko peene se aapko neend par asar ho sakta hai, lekin ye vyakti‑vishesh hota hai. Agar aapko caffeine se neend par prabhav padta hai, to shaam ko kam ya bina caffeine wali beverage le sakte hain.  \n\nAgar aapko is baare mein aur koi specific concern hai, to hamara support team aapki madad kar sakta hai.",
+    "input_tokens": 501,
+    "output_tokens": 193,
+    "latency_s": 0.84,
+    "handover": false,
+    "retrieved_ids": [
+      "kb-005",
+      "kb-011",
+      "kb-007"
+    ]
+  },
+  {
+    "question": "Are your coffee beans certified organic?",
+    "answer": "I’m not sure about that. I can connect you with our support team for more details.",
+    "input_tokens": 507,
+    "output_tokens": 54,
+    "latency_s": 0.56,
+    "handover": false,
+    "retrieved_ids": [
+      "kb-001",
+      "kb-006",
+      "kb-008"
+    ]
+  },
+  {
+    "question": "Do you have any discount code?",
+    "answer": "Sure! New customers can use the code **BREW15** to get a flat 15% off their first order. The code works once per customer and can’t be combined with other offers.",
+    "input_tokens": 468,
+    "output_tokens": 63,
+    "latency_s": 0.63,
+    "handover": false,
+    "retrieved_ids": [
+      "kb-004",
+      "kb-014",
+      "kb-001"
+    ]
+  },
+  {
+    "question": "Is delivery free?",
+    "answer": "Delivery is free on orders above ₹499. For orders of ₹499 or less, there’s a ₹49 delivery fee.",
+    "input_tokens": 470,
+    "output_tokens": 59,
+    "latency_s": 0.53,
+    "handover": false,
+    "retrieved_ids": [
+      "kb-015",
+      "kb-017",
+      "kb-004"
+    ]
+  },
+  {
+    "question": "Can I cancel my order?",
+    "answer": "You can cancel an order only if it hasn’t shipped yet and its status is still “packed.” To do that, please get in touch with our support team and provide your order number. If the order has already shipped, it can’t be cancelled.",
+    "input_tokens": 466,
+    "output_tokens": 87,
+    "latency_s": 0.34,
+    "handover": false,
+    "retrieved_ids": [
+      "kb-016",
+      "kb-004",
+      "kb-014"
+    ]
+  },
+  {
+    "question": "How should I store coffee beans?",
+    "answer": "Store coffee beans in an airtight container away from sunlight, and try to use them within 4 weeks of opening.",
+    "input_tokens": 507,
+    "output_tokens": 41,
+    "latency_s": 0.4,
+    "handover": false,
+    "retrieved_ids": [
+      "kb-001",
+      "kb-006",
+      "kb-008"
+    ]
+  },
+  {
+    "question": "How much does the 250g coffee beans pack cost?",
+    "answer": "The 250 g coffee beans pack costs ₹399.",
+    "input_tokens": 523,
+    "output_tokens": 33,
+    "latency_s": 0.77,
+    "handover": false,
+    "retrieved_ids": [
+      "kb-012",
+      "kb-001",
+      "kb-006"
+    ]
+  }
+]

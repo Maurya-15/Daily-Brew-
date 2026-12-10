@@ -13,6 +13,7 @@
   "usd_to_inr": 92.78,
   "usd_to_inr_date": "2026-12-10",
   "usd_to_inr_source": "https://api.frankfurter.app/latest?from=USD&to=INR (European Central Bank reference rate)",
+  "top_k": 3,
   "pause_between_calls_s": 15,
   "pause_note": "Free-plan limit from response headers: 8,000 tokens per minute. One baseline call used about 1,674 of that budget, so at most ~4.8 calls per minute. The pause happens outside the latency timer."
 }
