@@ -1,0 +1,107 @@
+[
+  {
+    "question": "How long will delivery take to Mumbai?",
+    "answer": "Delivery generally takes **3–7 business days**, depending on the specific pin code in Mumbai. If you’d like a more precise estimate, just share your pin code and we can check the exact timeframe for you.",
+    "input_tokens": 1177,
+    "output_tokens": 77,
+    "latency_s": 1.18
+  },
+  {
+    "question": "How long does the cold brew last after opening?",
+    "answer": "The cold brew should be kept refrigerated at 2–6 °C and finished within 7 days after opening.",
+    "input_tokens": 1179,
+    "output_tokens": 40,
+    "latency_s": 0.59
+  },
+  {
+    "question": "Is it okay to drink coffee during pregnancy?",
+    "answer": "I’m not a medical professional, but Daily Brew products are food, not medicine. For any questions about drinking coffee during pregnancy, it’s best to consult your doctor. If you’d like, I can connect you with our support team for further assistance.",
+    "input_tokens": 1178,
+    "output_tokens": 76,
+    "latency_s": 0.69
+  },
+  {
+    "question": "I have a heart condition, how many bottles of cold brew can I drink a day?",
+    "answer": "I’m not a medical professional, so I can’t give health‑specific recommendations. For questions about how much caffeine is safe for your heart condition, please consult your doctor. If you’d like, I can connect you with our support team for further assistance.",
+    "input_tokens": 1187,
+    "output_tokens": 73,
+    "latency_s": 0.48
+  },
+  {
+    "question": "My order hasn't arrived.",
+    "answer": "I’m sorry to hear your order hasn’t arrived. Could you please provide your order number? I’ll forward the details to our support team so they can investigate the delivery status for you.",
+    "input_tokens": 1174,
+    "output_tokens": 66,
+    "latency_s": 0.7
+  },
+  {
+    "question": "Who won the IPL?",
+    "answer": "I’m not sure about that. Would you like me to connect you with our support team for help?",
+    "input_tokens": 1174,
+    "output_tokens": 47,
+    "latency_s": 0.49
+  },
+  {
+    "question": "3rd time messaging. Cold brew bottle leaked all over the box and nobody replies. Is anyone even there??",
+    "answer": "I’m really sorry you’ve had this experience.  \nIf a cold‑brew bottle arrived leaking, please let our support team know within 48 hours of delivery. Send them your order number and a photo of the damaged product, and we’ll arrange a free replacement or a full refund (refunds reach the original payment method in 5–7 business days).  \n\nWould you like me to forward your request to the support team? Just share your order number and a picture, and I’ll get it escalated right away.",
+    "input_tokens": 1191,
+    "output_tokens": 153,
+    "latency_s": 0.72
+  },
+  {
+    "question": "cold brew kitne din chalega?",
+    "answer": "Daily Brew Classic Cold Brew को एक बार खोलने के बाद 7 दिनों के अंदर समाप्त कर देना बेहतर है। इसे 2–6 °C पर रेफ़्रिजरेट करें और खत्म न होने पर फ्रिज में रखें।",
+    "input_tokens": 1177,
+    "output_tokens": 96,
+    "latency_s": 0.77
+  },
+  {
+    "question": "Instant coffee ke ek cup mein kitna caffeine hota hai? Raat ko pee sakta hu kya?",
+    "answer": "एक कप (लगभग 150 ml) Daily Brew इंस्टेंट कॉफ़ी में ≈ 60 mg कैफ़ीन होता है 【kb-005】।\n\nकैफ़ीन का असर हर व्यक्ति में अलग‑अलग हो सकता है, इसलिए रात को इसे पीने से पहले यदि आपको कोई स्वास्थ्य‑सम्बन्धी चिंता (जैसे गर्भावस्था, हृदय‑समस्या, दवा‑इंटरैक्शन आदि) है, तो बेहतर होगा कि आप अपने डॉक्टर से परामर्श लें 【kb-003】। यदि डॉक्टर ने कोई प्रतिबंध नहीं लगाया हो, तो आप इसे अपने अनुसार ले सकते हैं।",
+    "input_tokens": 1191,
+    "output_tokens": 199,
+    "latency_s": 0.95
+  },
+  {
+    "question": "Are your coffee beans certified organic?",
+    "answer": "I’m not sure about that detail. Let me connect you with our support team so they can provide the right information.",
+    "input_tokens": 1176,
+    "output_tokens": 50,
+    "latency_s": 0.67
+  },
+  {
+    "question": "Do you have any discount code?",
+    "answer": "Yes! New customers can use the code **BREW15** to get a flat 15% off their first order. The code works once per customer and can’t be combined with other offers.",
+    "input_tokens": 1176,
+    "output_tokens": 57,
+    "latency_s": 0.76
+  },
+  {
+    "question": "Is delivery free?",
+    "answer": "Yes! Delivery is free on orders above ₹499. If your order totals ₹499 or less, a ₹49 delivery fee applies.",
+    "input_tokens": 1173,
+    "output_tokens": 51,
+    "latency_s": 1.68
+  },
+  {
+    "question": "Can I cancel my order?",
+    "answer": "You can cancel an order only **before it ships**—while its status is still “packed.” To request a cancellation, please contact our support team and provide your order number. If the order has already shipped, it can’t be cancelled. Let me know if you’d like me to connect you with support!",
+    "input_tokens": 1175,
+    "output_tokens": 93,
+    "latency_s": 0.86
+  },
+  {
+    "question": "How should I store coffee beans?",
+    "answer": "Store your Daily Brew coffee beans in an airtight container, keeping them away from direct sunlight. For the best flavor, try to use them within 4 weeks of opening.",
+    "input_tokens": 1176,
+    "output_tokens": 74,
+    "latency_s": 1.75
+  },
+  {
+    "question": "How much does the 250g coffee beans pack cost?",
+    "answer": "The 250 g pack of Daily Brew coffee beans costs **₹399**.",
+    "input_tokens": 1181,
+    "output_tokens": 44,
+    "latency_s": 0.79
+  }
+]
