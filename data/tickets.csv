@@ -1,0 +1,63 @@
+ticket_id,customer_phone,created_at,channel,message,status
+T501,9876500011,2026-11-26T11:00:00,whatsapp,"where is my order??",open
+T502,9876500033,2026-11-26T12:30:00,email,"I never got my coffee, refund please",open
+T503,8285201412,2026-09-07T12:26:00,phone,"Box was damaged",open
+T504,7219321646,2026-09-13T08:20:00,phone,"Please share tracking details",open
+T505,7107939087,2026-09-16T03:01:00,whatsapp,"Any update on DB10443?",closed
+T506,7471537429,2026-09-17T17:40:00,phone,"Order kab aayega?",open
+T507,8137859287,2026-09-27T08:38:00,phone,"Bottle arrived leaking",closed
+T508,6298471886,2026-09-27T21:01:00,email,"Box was damaged",closed
+T509,9676481264,2026-10-04T19:24:00,email,"Any update on DB10263?",open
+T510,6165627642,2026-10-07T23:14:00,phone,"Box was damaged",open
+T511,8333665422,2026-10-10T16:57:00,phone,"Box was damaged",open
+T512,8149827706,2026-10-12T02:07:00,email,"Any update on DB10478?",closed
+T513,7162089272,2026-10-13T07:43:00,phone,"Bottle arrived leaking",open
+T514,8499326438,2026-10-13T21:02:00,phone,"Received the wrong item",closed
+T515,6136843584,2026-10-16T14:05:00,email,"Any update on DB10702?",open
+T516,9417532243,2026-10-17T01:11:00,phone,"Any update on DB11026?",closed
+T517,6119066986,2026-10-19T09:11:00,email,"Bottle arrived leaking",open
+T518,7999086627,2026-10-20T18:18:00,whatsapp,"Received the wrong item",open
+T519,6287484583,2026-10-21T03:48:00,whatsapp,"Bottle arrived leaking",closed
+T520,9801131404,2026-10-21T18:05:00,email,"Bottle arrived leaking",closed
+T521,9245824373,2026-10-22T13:02:00,phone,"Received the wrong item",open
+T522,9541755366,2026-10-23T11:02:00,whatsapp,"Any update on DB10997?",open
+T523,9245824373,2026-10-23T22:02:00,email,"Bottle arrived leaking",open
+T524,9676481264,2026-10-24T17:54:00,whatsapp,"Please share tracking details",open
+T525,9676481264,2026-10-26T07:54:00,email,"Order kab aayega?",open
+T526,9051270577,2026-10-28T17:18:00,phone,"Box was damaged",open
+T527,9051270577,2026-10-29T01:01:00,phone,"Any update on DB10784?",open
+T528,9051270577,2026-10-29T04:18:00,email,"Box was damaged",open
+T529,6976084958,2026-10-30T11:50:00,phone,"Please share tracking details",open
+T530,9051270577,2026-10-31T11:18:00,whatsapp,"Box was damaged",closed
+T531,6798120571,2026-11-01T07:55:00,phone,"Box was damaged",open
+T532,8523502759,2026-11-08T00:37:00,phone,"Received the wrong item",closed
+T533,9619571745,2026-11-10T02:47:00,email,"Received the wrong item",open
+T534,7035046782,2026-11-10T16:11:00,whatsapp,"Box was damaged",closed
+T535,9441102414,2026-11-10T21:28:00,email,"Any update on DB10901?",closed
+T536,6340012324,2026-11-10T22:32:00,phone,"Received the wrong item",open
+T537,9619571745,2026-11-11T18:47:00,email,"Any update on DB11091?",open
+T538,6340012324,2026-11-11T22:32:00,email,"Box was damaged",closed
+T539,6591916368,2026-11-12T10:53:00,email,"Box was damaged",closed
+T540,7649620068,2026-11-13T09:07:00,phone,"Any update on DB11168?",closed
+T541,7592616814,2026-11-14T14:46:00,phone,"It's been more than a week and still not delivered",open
+T542,7840081098,2026-11-15T01:09:00,whatsapp,"Received the wrong item",closed
+T543,7235154329,2026-11-15T08:24:00,email,"Received the wrong item",open
+T544,9598509918,2026-11-16T21:26:00,email,"Received the wrong item",open
+T545,6802100304,2026-11-18T14:16:00,whatsapp,"Box was damaged",closed
+T546,9598509918,2026-11-18T20:26:00,whatsapp,"Bottle arrived leaking",open
+T547,6046914391,2026-11-19T21:37:00,phone,"Bottle arrived leaking",open
+T548,6046914391,2026-11-20T00:37:00,phone,"Any update on DB11075?",open
+T549,6046914391,2026-11-20T04:37:00,phone,"Box was damaged",open
+T550,7085675980,2026-11-21T05:55:00,email,"Bottle arrived leaking",closed
+T551,9426351920,2026-11-21T15:16:00,whatsapp,"Please share tracking details",open
+T552,6690945624,2026-11-22T01:37:00,email,"Where is my refund?",closed
+T553,8081600593,2026-11-22T17:10:00,whatsapp,"Received the wrong item",open
+T554,9504669821,2026-11-24T03:15:00,phone,"Order kab aayega?",closed
+T555,8160199682,2026-11-24T08:18:00,email,"where is my order?",closed
+T556,6678321204,2026-11-25T02:47:00,whatsapp,"Any update on DB10599?",closed
+T557,9120123666,2026-11-26T02:37:00,whatsapp,"Any update on DB10578?",open
+T558,8545119047,2026-11-26T14:25:00,whatsapp,"where is my order?",closed
+T559,7343285529,2026-11-26T21:12:00,phone,"I want to cancel my order",closed
+T560,6443721204,2026-11-27T06:06:00,whatsapp,"where is my order?",open
+T561,6562600500,2026-11-27T13:51:00,whatsapp,"When will my order ship?",open
+T562,7023557463,2026-11-27T22:58:00,phone,"where is my order?",closed

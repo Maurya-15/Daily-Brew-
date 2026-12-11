@@ -1,0 +1,6 @@
+{
+  "_note": "Settings for Part C (support.py). 'as_of' is the date the tool treats as 'today', because the sample data is from November 2026. Override with --today, e.g. python support.py flags --today 2026-11-30",
+  "as_of": "2026-11-28T00:00:00",
+  "stuck_after_days": 7,
+  "db_path": "data/support.db"
+}
