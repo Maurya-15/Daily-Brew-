@@ -35,16 +35,20 @@ python benchmark.py
 ```powershell
 python checks.py
 python make_table.py
+python test_cache.py
 ```
 
-`checks.py` tests the order-status detector and shows which KB entries retrieval picks; `make_table.py` rebuilds the results table below from the saved results and marks files (a compact table for the terminal; `python make_table.py --markdown` prints it as the markdown table used in this README).
+`checks.py` tests the order-status detector and shows which KB entries retrieval picks; `make_table.py` rebuilds the results table below from the saved results and marks files (a compact table for the terminal; `python make_table.py --markdown` prints it as the markdown table used in this README). `test_cache.py` tests the optional answer cache (see "Caching (extra)" below).
 
-**Part B with API calls** (needs `GROQ_API_KEY`; about 4 minutes each because of a 15-second pause between calls for the free-tier rate limit). These overwrite the saved results files:
+**Part B with API calls** (needs `GROQ_API_KEY`; about 4 minutes each because of a 15-second pause between calls for the free-tier rate limit). The first two commands **overwrite the saved results files**, so run `python make_table.py` first if you want to see the saved table:
 
 ```powershell
 python baseline.py
 python brewbuddy.py no_promises kb_only same_language off_topic roman_script
+python cache_test.py
 ```
+
+`cache_test.py` takes about 5 minutes and makes 17 API calls. It uses its own cache and writes only `results/extra/results_cache_test.json`.
 
 ## Results (Part B)
 
@@ -79,6 +83,10 @@ cost per 1,000 questions (₹) = average cost per question × 1,000 × 92.78
 
 The free tier was used, so actual spend was ₹0; the table shows what the same traffic would cost at the paid price.
 
+### API spend
+
+All Brew Buddy runs used Groq's free tier, so the actual spend was ₹0. At the paid price, one run of the 15 questions costs between about ₹0.2 and ₹0.7 (G about ₹0.27, baseline about ₹0.62, from the per-1,000 costs in the table above). All the saved runs together come to about ₹2, and re-runs and tests add a few rupees at most, so the project is far below ₹200 for the model calls. This does not include the cost of the AI coding tool used to write the code.
+
 ### Caveats
 
 - **Handover rows count as zero tokens.** Q5 is answered without the LLM, and its 0 input and 0 output tokens are included in E's and G's averages.
@@ -87,7 +95,7 @@ The free tier was used, so actual spend was ₹0; the table shows what the same 
 - **Reasoning tokens are assumed billed as output.** Groq reports them inside `completion_tokens` in our tests, but its docs do not confirm how they are billed.
 - **Good answers were marked by hand with one rule:** every key fact in `eval/expected.md` is present, nothing is invented or promised that the KB does not support, and the answer does not hand over to support when the KB has the answer. Q6 is marked bad in every version that offers support for an off-topic question, including the baseline.
 
-### Caching (extra)
+### Caching 
 
 `brewbuddy.py` has an optional answer cache: add the word `cache` to the command (for example `python brewbuddy.py no_promises kb_only same_language off_topic roman_script cache` is G + cache). Without that word nothing changes. When the cache is on:
 
@@ -98,12 +106,12 @@ The free tier was used, so actual spend was ₹0; the table shows what the same 
 
 Offline tests (no key needed): `python test_cache.py`. The real test, `python cache_test.py` (about 5 minutes, 17 API calls), starts from an empty cache of its own and saves to `results/extra/results_cache_test.json`:
 
-| Pass | Questions | Hits | API calls | Avg input tokens | Avg output tokens | Est. Rs per 1,000 |
-|---|---|---|---|---|---|---|
-| 1: the 15 test questions | 15 | 0 | 14 (Q5 is a handover) | 449.8 | 61.1 | 17.79 |
-| 2: the same 15 again | 15 | 14 | 0 | 0 | 0 | 0.00 |
-| 3: `eval/cache_variants.txt` (5 same questions with other capitals, punctuation or spaces; 3 paraphrases) | 8 | 5 | 3 | 184.0 | 17.5 | 6.79 |
-| All 3 passes together | 38 | 19 of 36 non-handover | 17 | 216.3 | 27.8 | 8.45 |
+| Pass                                                                                                        | Questions | Hits                  | API calls             | Avg input tokens | Avg output tokens | Est. Rs per 1,000 |
+| ----------------------------------------------------------------------------------------------------------- | --------- | --------------------- | --------------------- | ---------------- | ----------------- | ----------------- |
+| 1: the 15 test questions                                                                                    | 15        | 0                     | 14 (Q5 is a handover) | 449.8            | 61.1              | 17.79             |
+| 2: the same 15 again                                                                                        | 15        | 14                    | 0                     | 0                | 0                 | 0.00              |
+| 3: `eval/cache_variants.txt` (5 same questions with other capitals, punctuation or spaces; 3 paraphrases) | 8         | 5                     | 3                     | 184.0            | 17.5              | 6.79              |
+| All 3 passes together                                                                                       | 38        | 19 of 36 non-handover | 17                    | 216.3            | 27.8              | 8.45              |
 
 All 38 rows gave the expected hit, miss or handover. `python make_table.py` shows the "all 3 passes" row under the main table.
 
@@ -117,7 +125,7 @@ Limits:
 
 ### Bonus: launching in Dubai
 
- I would keep one codebase and put everything that changes by country (currency, delivery times, time zone, languages) in a config file. Facts that are true everywhere stay in a shared folder, and each country gets its own folder for prices, offers and delivery. The assistant loads the shared entries plus the customer's country, and replies in the customer's language. Arabic would hit the same keyword-search limit as Devanagari did, so a second country needs multilingual embeddings. A third country should mean adding config and content, with little new code.
+I would keep one codebase and put everything that changes by country (currency, delivery times, time zone, languages) in a config file. Facts that are true everywhere stay in a shared folder, and each country gets its own folder for prices, offers and delivery. The assistant loads the shared entries plus the customer's country, and replies in the customer's language. Arabic would hit the same keyword-search limit as Devanagari did, so a second country needs multilingual embeddings. A third country should mean adding config and content, with little new code.
 
 ## Part C: "Where is my order?" tool
 
@@ -168,16 +176,17 @@ So **the draft is not always about the latest order**. The assignment asks for a
 
 Replies are **fixed templates**, with no model calls. They use only data fields (order ID, items, courier, AWB, status) and KB facts, and they make **no promises**: no refunds, no delivery dates.
 
-| Status | Draft says |
-|---|---|
-| packed | Ships in 1-2 business days; can still be cancelled while packed. |
-| shipped | Courier and AWB; delivery takes 3-7 business days depending on pin code; if flagged, "It is taking longer than usual." |
+| Status    | Draft says                                                                                                                                           |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| packed    | Ships in 1-2 business days; can still be cancelled while packed.                                                                                     |
+| shipped   | Courier and AWB; delivery takes 3-7 business days depending on pin code; if flagged, "It is taking longer than usual."                               |
 | delivered | If something is wrong (damaged or wrong item), reply and say what happened; damaged items must be reported within 48 hours of delivery with a photo. |
-| returned | "I can see your order {id} is marked returned. The support team will confirm what happens next." |
+| returned  | "I can see your order {id} is marked returned. The support team will confirm what happens next."                                                     |
 
 A test checks that no draft contains "refund", "guarantee", "by tomorrow", "shipped on" or a date.
 
 **Known limits:**
+
 - Replies follow the **order status, not the customer's message**. For example, if a customer wrote "box was damaged" about an order that is still marked shipped, the draft would still be the shipped template. The agent reads the message and edits the draft (`e`) before sending.
 - Some stuck orders are **deliberately extreme** (80+ days in "shipped") so the flag is easy to see; real data would rarely look like that.
 - **Nothing is actually sent**; "send" only saves the reply to the `replies` table. A ticket with a saved reply is skipped next time (shown as "[reply already sent]" in `tickets --list`), but its status stays "open". `python support.py build` deletes saved replies.
@@ -190,10 +199,19 @@ Yes. SQLite keeps a **primary key on `order_id`**, an **index on `awb`** and an 
 
 Median time per query from one run of `python benchmark.py` on a Windows laptop (100,000 seeded orders, 1,000 queries of each kind; the exact numbers vary between runs). The benchmark times **each query on its own**: in the tool, a search by order ID or AWB is **two queries** (find the phone, then list that customer's orders), so it takes roughly the order-ID or AWB time plus the phone time. The benchmark data is **uniform** (every order "delivered", same name and item), which is fine for timing lookups but is not realistic content.
 
-| Query by | With indexes | Without indexes (full scan) |
-|---|---|---|
-| Order ID | 0.083 ms | 9.4 ms |
-| AWB | 0.049 ms | 10.0 ms |
-| Phone (all orders, newest first) | 0.102 ms | 9.1 ms |
+| Query by                         | With indexes | Without indexes (full scan) |
+| -------------------------------- | ------------ | --------------------------- |
+| Order ID                         | 0.083 ms     | 9.4 ms                      |
+| AWB                              | 0.049 ms     | 10.0 ms                     |
+| Phone (all orders, newest first) | 0.102 ms     | 9.1 ms                      |
 
 Even a full scan takes only about 10 ms at 1 lakh rows, so the tool would still feel fast without indexes today. But a scan grows with every new order, while an index lookup barely changes, so indexes matter more as the data grows.
+
+## Next steps with another week
+
+1. **Better retrieval.** Keyword search missed the right KB entry for Q7 ("leaked" vs "leaking"), Q8, and for "Do I have to pay for shipping?" (no shared word with the delivery-fee entry). I would first add stemming or BM25, then embeddings, and check each step with `checks.py`.
+2. **Hinglish, Devanagari and Arabic.** Keyword search reads only a-z and digits, so these questions get default entries. Multilingual embeddings would fix this, and are needed before launching in Dubai.
+3. **A bigger test.** 15 questions and one run per version means one good answer more or less can be chance. I would use 50 or more questions and several runs per version, and add a stronger fix for answers in the wrong script.
+4. **Model routing.** A small cheap model for simple questions and a bigger one when needed. I would measure it on my own questions before claiming any saving.
+5. **Smarter caching.** Match questions by meaning, not only by identical text, and give saved answers an expiry time.
+6. **Support tool.** A simple web page instead of the command line, a real `shipped_at` date column so the 7-day flag is exact, and a real order-status lookup so Brew Buddy can answer "Where is my order?" instead of the fixed handover message.
