@@ -1,28 +1,74 @@
+
 # AI_NOTES
 
-## Places where the AI got something wrong or sub-optimal
+I used two AI tools: Claude Code (to write the code and run it) and a Claude chat (to plan, review plans and outputs, and draft marks). The full sessions are in `ai-logs/`:
 
-_Filled in as they happen: what went wrong, how it was caught, how it was fixed._
+- `session-00-planning-chat.md`: the planning chat
+- `session-01-setup-baseline.md`: Claude Code, setup and baseline (Steps 1-3)
+- `session-02-retrieval-and-versions.md` (and a `-readable.md` copy): Claude Code, retrieval, prompt versions, results table (Steps 4-5)
+- `session-03-part-c.md`: Claude Code, Part C
 
-- **Typo in a test question (Step 2, minor).** The AI wrote question 15 as "How much does the 250g coffee beans pack costs?" instead of the approved "cost". Caught by the AI itself, re-reading the file right after writing it and before any code used it. Fixed immediately. Lesson: check generated files against the approved plan word for word, because the test questions are frozen once committed.
-- **Outdated model suggestion (Step 1 plan).** The AI suggested `gemini-2.5-flash` from memory. When it checked Google's pricing page before planning Step 3 (on 2026-12-10), that model was no longer on the pricing page; the current Flash models are the 3.x ones. Caught because the plan said to verify prices and models on the provider's page instead of trusting memory. Fixed by choosing the model from the live pricing page. Lesson: model names and prices go stale quickly; always check the source and record the date.
-- **Trusting the model list (Step 3).** Because `gemini-2.5-flash` still appeared in the API's model list, the AI wrote here that "the API still accepts it". A real test call returned `404 NOT_FOUND: This model models/gemini-2.5-flash is no longer available to new users.` Caught because I asked for one real test call per model instead of trusting the list. Fixed by correcting this note. Lesson: a model appearing in a list does not prove you can call it.
-- **Bugs in the AI's throwaway check scripts (minor, no effect on project code or results).** (1) Step 2: a check used a backslash inside an f-string's `{}`, which Python 3.11 does not allow (`SyntaxError`). (2) Step 3: a test wrapper replaced `create` and then called `with_raw_response.create`, which calls `create` internally, so it called itself forever (`RecursionError`); it crashed before any request was sent, so no API call or quota was used. Both caught by the error output and fixed by rewriting the check.
-- **Rounding in the README's worked cost example (Step 5, minor).** The AI first wrote the example with values rounded to 3 decimals ($0.446 per 1,000 questions), which gives ₹41.38, not the table's ₹41.35. Caught by the AI re-checking the arithmetic before committing; fixed by showing more decimals ($0.44566 × 92.78 = ₹41.35).
+## Where the AI got something wrong or sub-optimal
+
+### 1. Trusting a model list instead of a real call (Step 3)
+
+- **What the AI did:** Claude Code recorded in this file that `gemini-2.5-flash` "can still be called", because the model still appeared in the API's model list and only lacked a price on the pricing page.
+- **How I caught it:** I asked Claude Code for one real test call per model instead of relying on the list. The call returned `404 NOT_FOUND: This model models/gemini-2.5-flash is no longer available to new users.`
+- **How it was fixed:** The note was corrected. Lesson: a model appearing in a list does not prove it can be called, and model names and prices go stale, so each one is checked against the provider's page with a date.
+- **Log:** `ai-logs/session-01-setup-baseline.md`
+
+### 2. A draft mark that was too lenient (Part B, marking)
+
+- **What the AI did:** I asked the planning chat to draft marks for the baseline. It marked Q6 ("Who won the IPL?") good, although `expected.md` says a good answer politely declines as off-topic, and the model had instead offered to connect the customer to the support team.
+- **How I caught it:** I read the raw answer in the results file. A support offer for a sports question made no sense, and it broke the rule I had set for marking.
+- **How it was fixed:** Q6 is now bad in the baseline (the total went from 11 to 10 out of 15) and in E and G, so the same behaviour gets the same mark in every version.
+- **Log:** `ai-logs/session-00-planning-chat.md`
+
+### 3. A guess about a failure that did not happen (Part B, run E)
+
+- **What the AI did:** While reviewing run E, the planning chat said Q9 might also reply in Devanagari, as Q8 had.
+- **How I caught it:** I opened the Q9 answer in the results file. It was in Roman Hinglish ("Ek cup ... kareeb 60 mg caffeine hota hai").
+- **How it was fixed:** The AI withdrew the claim. The README now says the `same_language` line worked on Q9 and failed on Q8, so it is inconsistent, not broken, and one run per question cannot say how often it fails.
+- **Log:** `ai-logs/session-00-planning-chat.md`
+
+### 4. Part C reviews: problems found in the AI's plan and output (Part C)
+
+- **What the AI did:**
+  - The plan said to copy the sample rows "character for character". The PDF's line wraps split "Asha R", "Rohit K", "Meera S" and the T502 message, so this would have copied the breaks into the data.
+  - The plan and screen wording said DB10231 was "shipped 20 Nov", but the data only has `created_at`, not a ship date.
+  - A draft reply for T548 said "You have 2 active orders:" above three bullets, because the delivered latest order was listed with the two shipped ones.
+  - When a ticket named an order ID, nothing showed that the order belonged to the same customer, so another customer's courier and AWB could end up in a draft.
+- **How I caught it:** I checked the plan against the PDF, and the stage 2 output line by line, with the planning chat.
+- **How it was fixed:** The sample rows use the intended values, and a test checks them. The screen says "created 7+ days ago, still shipped (no ship date in the data)". The "N active orders" heading is used only when the bullets are exactly those orders. A named order that belongs to another customer, or does not exist, is ignored with a warning, and a test covers it.
+- **Log:** `ai-logs/session-03-part-c.md`
+
+## Minor slips (all caught before they affected results)
+
+- **Typo in a test question (Step 2).** Claude Code wrote question 15 as "How much does the 250g coffee beans pack costs?" instead of the approved "cost". Caught by Claude Code itself, re-reading the file right after writing it and before any code used it. Fixed immediately. Log: session-01.
+- **Stopword list close to my test questions (Step 4).** Claude Code's first stopword list for retrieval included words such as "okay", "get", "use", "long", "much" and "many". Because it already knew my 15 questions, this could have tuned retrieval to the test. Caught by Claude Code itself before anything ran, and replaced with standard filler words. Log: session-02.
+- **Expected answers written before seeing the knowledge base (planning).** The planning chat described what good answers to Q7 and Q8 should say before it had seen the knowledge base entries. After I shared them, it corrected itself: Q7's policy is in kb-017, and the unopened cold brew case is in kb-010. Log: session-00.
+- **Bugs in throwaway check scripts (Steps 2 and 3).** (1) A check used a backslash inside an f-string's `{}`, which Python 3.11 does not allow (`SyntaxError`). (2) A test wrapper replaced `create` and then called `with_raw_response.create`, which calls `create` internally, so it called itself forever (`RecursionError`). It crashed before any request was sent, so no API call or quota was used. Both were caught by the error output and fixed by rewriting the check. Log: session-01.
+- **Rounding in the README's worked cost example (Step 5).** The first example used values rounded to 3 decimals ($0.446 per 1,000 questions), which gives ₹41.38 instead of the table's ₹41.35. Claude Code caught it by re-checking the arithmetic before committing, and fixed it by showing more decimals ($0.44566 x 92.78 = ₹41.35). Log: session-02.
+- **Unrealistic ticket dates in the generated data (Part C, stage 2).** The first `generate_data.py` timed each ticket after the order it mentioned, not after the customer's latest order. Ticket T509 was dated 4 Oct, but the tool showed the customer's "latest order" as one created 23 Oct, and some tickets had been "open" since early September. Claude Code caught it by reading the `tickets --list` output before showing it. Fixed: every ticket now comes after the customer's latest order, and open tickets are from the last 7 days before 28 Nov. A check confirmed zero tickets break either rule, and `orders.csv` did not change. Log: session-03.
+- **Test cleanup crashed on Windows (Part C, stage 3).** The first `test_support.py` opened a new database connection in every test and never closed them, so deleting the test database at the end failed with `PermissionError: [WinError 32]` even though all 11 tests had passed. Caught by the error output and fixed with one shared connection that is closed before the file is deleted. Log: session-03.
 
 ## Provider switch: Gemini to Groq (Step 3, 2026-12-10)
 
-My decision. Gemini was too slow and unreliable to measure fairly. Errors seen, one call each, no retries, same test question with the full KB:
+My decision, made after the planning chat suggested Groq in the same reply where I asked about free APIs. Gemini was too slow and unreliable to measure fairly. Errors seen, one call each, no retries, same test question with the full knowledge base:
 
-- `gemini-3.8-flash` (the chosen model): `503 UNAVAILABLE`, twice: "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+- `gemini-3.8-flash` (the model first chosen): `503 UNAVAILABLE`, twice: "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
 - `gemini-3.1-flash-lite`: the same `503 UNAVAILABLE`.
-- `gemini-2.5-flash`: `404 NOT_FOUND` (see above).
-- `gemini-3.6-flash`: worked, but took 101.02 s and then 157.69 s for a one-sentence answer. Latency that high would measure Google's load, not our code.
+- `gemini-2.5-flash`: `404 NOT_FOUND` (see entry 1).
+- `gemini-3.6-flash`: worked, but took 101.02 s and then 157.69 s for a one-sentence answer. Latency that high would measure Google's load, not my code.
 
-Switched `call_llm()` to Groq's OpenAI-compatible API. While doing so the AI noticed that the `openai` library retries failed calls 2 times by default (`max_retries=2`), which would hide retries inside the latency numbers; it is set to `max_retries=0`.
+`call_llm()` now uses Groq's OpenAI-compatible API. While doing this, Claude Code noticed that the `openai` library retries failed calls 2 times by default (`max_retries=2`), which would hide retries inside the latency numbers, so it is set to `max_retries=0`.
 
-First Groq model tried: `llama-3.3-70b-versatile`. It was not in the key's model list, and one real test call returned `404 model_not_found: The model 'llama-3.3-70b-versatile' does not exist or you do not have access to it.` Groq's models page lists its price as "ContactSales" (no public price).
+The first Groq model tried, `llama-3.3-70b-versatile`, was not in my key's model list, and one real test call returned `404 model_not_found: The model 'llama-3.3-70b-versatile' does not exist or you do not have access to it.` Its price is also listed as "ContactSales" on Groq's models page. I then used `openai/gpt-oss-120b` ($0.33 input and $0.71 output per million tokens, checked 2026-12-10), with `reasoning_effort` fixed at `low` for the baseline and every version, and a 15 s pause between calls (outside the timer) to stay inside my key's 8,000 tokens-per-minute limit.
 
 ## A decision I made against the AI's suggestion
 
-_To be filled in._
+- **What the AI suggested:** After I said I wanted only version E, the planning chat suggested not building the off-topic fix: leave it as a known issue in the README, with the fix listed under next steps, and finish Part C first.
+- **What I did instead:** I asked for two extra prompt lines, `off_topic` and `roman_script`, and ran them as a separate, labelled run, G. E's results and marks stayed unchanged.
+- **Why:** The IPL answer offered the support team for a sports question, and Q8 replied in Devanagari to a Roman-script question. I wanted the answers to be "correct and to the point", not only cheaper.
+- **What happened:** G scored 11 of 15 against 9 for E and 10 for the baseline. Q6 is fixed (it declines politely) and Q8 now replies in Roman letters. Q9 got worse (invented "200 ml" and night-time advice), Q2 flipped from bad to good with nothing aimed at it, which is probably noise, and Q7 and Q8 are still wrong because retrieval misses kb-017 and kb-010. The two extra lines raised the cost from ₹15.75 to ₹18.12 per 1,000 questions. With one run per version, only the Q6 and Q8 script changes are clearly because of the new lines.
+- **Log:** `ai-logs/session-00-planning-chat.md`

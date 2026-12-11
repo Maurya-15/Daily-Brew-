@@ -5,10 +5,11 @@
 # The 4 sample orders and 2 sample tickets from the assignment are written first, exactly,
 # using the intended values (the PDF wraps some lines, e.g. "Asha\nR" is "Asha R").
 
-import random
+import os, random
 from datetime import datetime, timedelta
 
 random.seed(42)
+HERE = os.path.dirname(os.path.abspath(__file__))   # the data/ folder; files are written here from any folder
 
 AS_OF = datetime(2026, 11, 28)          # the tool's "today" (config/support.json)
 START = datetime(2026, 9, 1)            # oldest generated order
@@ -116,16 +117,22 @@ MESSAGES = {
 
 
 def make_ticket(phone, status_open):
-    """A ticket about the customer's latest order, sometimes naming an order ID."""
-    target = orders_by_phone[phone][-1]
+    """A ticket about the customer's latest order, sometimes naming an order ID.
+    The ticket always comes after the customer's latest order, and open tickets are
+    from the last 7 days before AS_OF (an open support queue is recent)."""
+    latest = orders_by_phone[phone][-1]
+    target = latest
     if random.random() < 0.3:                       # sometimes the customer names an order
         target = random.choice(orders_by_phone[phone])
         message = f"Any update on {target['order_id']}?"
     else:
         message = random.choice(MESSAGES[target["status"]])
-    created = target["created"] + timedelta(hours=random.randint(1, 72))
-    if created >= AS_OF:
-        created = AS_OF - timedelta(minutes=random.randint(30, 300))
+    earliest = latest["created"] + timedelta(hours=1)
+    if status_open:
+        earliest = max(earliest, AS_OF - timedelta(days=7))
+    latest_allowed = AS_OF - timedelta(minutes=30)
+    window_minutes = int((latest_allowed - earliest).total_seconds() // 60)
+    created = earliest + timedelta(minutes=random.randint(0, max(window_minutes, 0)))
     channel = random.choice(["whatsapp", "email", "phone"])
     return [phone, fmt(created), channel, message, "open" if status_open else "closed"]
 
@@ -157,9 +164,9 @@ ticket_lines = list(SAMPLE_TICKETS)
 for n, (phone, created, channel, message, status) in enumerate(ticket_rows):
     ticket_lines.append(f'T{503 + n},{phone},{created},{channel},"{message}",{status}')
 
-with open("data/orders.csv", "w", encoding="utf-8", newline="") as f:
+with open(os.path.join(HERE, "orders.csv"), "w", encoding="utf-8", newline="") as f:
     f.write("\n".join(order_lines) + "\n")
-with open("data/tickets.csv", "w", encoding="utf-8", newline="") as f:
+with open(os.path.join(HERE, "tickets.csv"), "w", encoding="utf-8", newline="") as f:
     f.write("\n".join(ticket_lines) + "\n")
 
 print(f"orders.csv: {len(order_lines) - 1} orders | tickets.csv: {len(ticket_lines) - 1} tickets")
