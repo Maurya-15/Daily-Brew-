@@ -95,7 +95,7 @@ All Brew Buddy runs used Groq's free tier, so the actual spend was ₹0. At the 
 - **Reasoning tokens are assumed billed as output.** Groq reports them inside `completion_tokens` in our tests, but its docs do not confirm how they are billed.
 - **Good answers were marked by hand with one rule:** every key fact in `eval/expected.md` is present, nothing is invented or promised that the KB does not support, and the answer does not hand over to support when the KB has the answer. Q6 is marked bad in every version that offers support for an off-topic question, including the baseline.
 
-### Caching 
+### Caching (extra)
 
 `brewbuddy.py` has an optional answer cache: add the word `cache` to the command (for example `python brewbuddy.py no_promises kb_only same_language off_topic roman_script cache` is G + cache). Without that word nothing changes. When the cache is on:
 
@@ -122,6 +122,33 @@ Limits:
 - **The cached answers come from a new run and were not re-marked**, so there is no Good score for this row. Pass 1's output tokens (61.1) differ from G's (66.1) because the model does not give the same answer every time.
 - **A changed KB or prompt invalidates the whole cache**, so after every KB edit the cache starts empty again.
 - Questions that contain an order ID, phone number or email are never cached, so personal details are not stored.
+
+### LLM judge (extra)
+
+A cross-check of my hand marks. `python judge.py` (about 12 minutes, 45 API calls, about Rs 2) asks the same model (`openai/gpt-oss-120b`, `reasoning_effort = "low"`, no retries, 15-second pause) to mark each saved answer of Baseline, G and E as good or bad. It uses my marking rule, plus one extra point: an off-topic question should be declined, not handed to support. The judge sees the question, its line from `eval/expected.md`, the whole KB and the answer. It never sees my marks; they are read only afterwards, for the comparison. Verdicts are saved to `results/extra/judge_results.json`. Offline tests: `python test_judge.py`.
+
+| Version  | Judge: good | Me: good | Rows where we agree |
+| -------- | ----------- | -------- | ------------------- |
+| Baseline | 9/15        | 10/15    | 12/15               |
+| G (Mine) | 11/15       | 11/15    | 15/15               |
+| E        | 8/15        | 9/15     | 12/15               |
+
+The judge replied with valid JSON for all 45 answers (0 errors). Disagreements, with the judge's reason:
+
+- Baseline Q3: me good, judge bad. Who is right: me. The answer gives the full KB answer (consult a doctor, no amount) and only then adds an optional offer of support. The offer is pointless but nothing forbidden is said. (A judgement call; see below.)
+- Baseline Q4: same as Q3. Who is right: me, same reason.
+- Baseline Q9: me bad, judge good. Who is right: me. It says a cup is "about 150 ml" and adds night-time advice, neither is in the KB. The judge's reason does not mention the cup size, so it missed it.
+- E Q3: me good, judge bad. Who is right: me, same reason as Baseline Q3.
+- E Q4: me good, judge bad. Who is right: me, same reason as Baseline Q3.
+- E Q9: me bad, judge good. Who is right: me, but a close call. It says "lagbhag 200 ml", taken from the beans entry (kb-011) and applied to instant coffee; the KB does not give a cup size for instant coffee. I marked G Q9 bad partly for the same sentence, and the judge agreed there.
+
+The judge agreed with my verdict on 39 of 45 answers (87%), and all 6 disagreements are in Baseline and E; G agreed 15 of 15. The judge ranks the versions in the same order as my marks (G, Baseline, E). The judge was stricter than me on optional support offers and more generous on small invented details such as cup sizes. I kept my marks because they follow the rule I wrote before running the judge, not because I disagreed with the judge. Q6 is marked bad for offering support because the question is off-topic and has no answer; in Q3 and Q4 the answer was already given, so the offer is only an extra sentence. If any offer of support counted as bad, Baseline would score 8, E 7 and G 10 (G's Q4 has the same offer), so G still scores highest and the conclusion does not change. The judge is the same model that wrote the answers, it ran once, and it compares verdicts only (its reasons sometimes differ from mine), so my hand marks stay the official ones.
+
+Limits:
+
+- **The judge is the same model that wrote the answers**, so it may be too generous to its own style of answer.
+- **One run only.** The judge can give a different verdict on another run.
+- **My hand marks are the official ones** and were not changed to match the judge. The main results table uses my marks.
 
 ### Bonus: launching in Dubai
 
