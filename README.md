@@ -37,7 +37,7 @@ python checks.py
 python make_table.py
 ```
 
-`checks.py` tests the order-status detector and shows which KB entries retrieval picks; `make_table.py` rebuilds the results table below from the saved results and marks files.
+`checks.py` tests the order-status detector and shows which KB entries retrieval picks; `make_table.py` rebuilds the results table below from the saved results and marks files (a compact table for the terminal; `python make_table.py --markdown` prints it as the markdown table used in this README).
 
 **Part B with API calls** (needs `GROQ_API_KEY`; about 4 minutes each because of a 15-second pause between calls for the free-tier rate limit). These overwrite the saved results files:
 
@@ -48,7 +48,7 @@ python brewbuddy.py no_promises kb_only same_language off_topic roman_script
 
 ## Results (Part B)
 
-Model: `openai/gpt-oss-120b` on Groq, `reasoning_effort = "low"` for every version. 15 questions from `eval/questions.txt`, one run per version. Numbers come from `python make_table.py` (no API calls), which reads the saved results and marks files.
+Model: `openai/gpt-oss-120b` on Groq, `reasoning_effort = "low"` for every version. 15 questions from `eval/questions.txt`, one run per version. Numbers come from `python make_table.py --markdown` (no API calls), which reads the saved results and marks files.
 
 | Version                                                    | Avg input tokens | Avg output tokens | Est. cost per 1,000 questions (₹) | Avg latency (s)    | Good answers (out of 15) |
 | ---------------------------------------------------------- | ---------------- | ----------------- | ---------------------------------- | ------------------ | ------------------------ |
@@ -86,6 +86,34 @@ The free tier was used, so actual spend was ₹0; the table shows what the same 
 - **Latency is noisy.** It depends on the network and Groq's load at that moment; most of it is not the model's own processing time. That is why the median is shown too.
 - **Reasoning tokens are assumed billed as output.** Groq reports them inside `completion_tokens` in our tests, but its docs do not confirm how they are billed.
 - **Good answers were marked by hand with one rule:** every key fact in `eval/expected.md` is present, nothing is invented or promised that the KB does not support, and the answer does not hand over to support when the KB has the answer. Q6 is marked bad in every version that offers support for an off-topic question, including the baseline.
+
+### Caching (extra)
+
+`brewbuddy.py` has an optional answer cache: add the word `cache` to the command (for example `python brewbuddy.py no_promises kb_only same_language off_topic roman_script cache` is G + cache). Without that word nothing changes. When the cache is on:
+
+- the question is lowercased, punctuation is removed and extra spaces are collapsed (word order is kept), so "How long does cold brew last?" and "how long does cold brew last" are the same question;
+- a hit reuses the saved answer, makes no API call, counts as 0 input and 0 output tokens, and skips the 15-second pause;
+- answers are saved to `cache/answers.json` (not committed) together with a fingerprint of the setup: model, reasoning setting, prompt lines and their text, and hashes of the KB files and `config/synonyms.json`. If any of these changes, the old cache is ignored;
+- order-status handover replies, errors and empty answers are never cached.
+
+Offline tests (no key needed): `python test_cache.py`. The real test, `python cache_test.py` (about 5 minutes, 17 API calls), starts from an empty cache of its own and saves to `results/extra/results_cache_test.json`:
+
+| Pass | Questions | Hits | API calls | Avg input tokens | Avg output tokens | Est. Rs per 1,000 |
+|---|---|---|---|---|---|---|
+| 1: the 15 test questions | 15 | 0 | 14 (Q5 is a handover) | 449.8 | 61.1 | 17.79 |
+| 2: the same 15 again | 15 | 14 | 0 | 0 | 0 | 0.00 |
+| 3: `eval/cache_variants.txt` (5 same questions with other capitals, punctuation or spaces; 3 paraphrases) | 8 | 5 | 3 | 184.0 | 17.5 | 6.79 |
+| All 3 passes together | 38 | 19 of 36 non-handover | 17 | 216.3 | 27.8 | 8.45 |
+
+All 38 rows gave the expected hit, miss or handover. `python make_table.py` shows the "all 3 passes" row under the main table.
+
+Limits:
+
+- **The 15 test questions are all different, so one pass saves nothing** (pass 1 costs the same as G). The saving in real life depends on how often customers send the same question; the 3-pass numbers above are made up of repeats on purpose and are not a forecast.
+- **Only near-identical text matches.** The 3 paraphrases in pass 3 still called the model. Matching questions by meaning would need embeddings, which I did not use.
+- **The cached answers come from a new run and were not re-marked**, so there is no Good score for this row. Pass 1's output tokens (61.1) differ from G's (66.1) because the model does not give the same answer every time.
+- **A changed KB or prompt invalidates the whole cache**, so after every KB edit the cache starts empty again.
+- Questions that contain an order ID, phone number or email are never cached, so personal details are not stored.
 
 ### Bonus: launching in Dubai
 

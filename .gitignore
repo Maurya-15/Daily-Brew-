@@ -17,3 +17,6 @@ __pycache__/
 
 # Editor settings
 .vscode/
+
+# Answer cache (made by brewbuddy.py with the word cache, and by cache_test.py)
+cache/

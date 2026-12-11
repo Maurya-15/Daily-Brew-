@@ -1,0 +1,8 @@
+hit | how long does the cold brew last after opening
+hit | IS DELIVERY FREE
+hit | do you have any discount code ?
+hit | How  should I store   coffee beans??
+hit | how much does the 250g coffee beans pack cost
+miss | Once I open the cold brew, how many days is it good for?
+miss | Do I have to pay for shipping?
+miss | What is the best way to keep coffee beans fresh?

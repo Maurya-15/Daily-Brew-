@@ -1,0 +1,222 @@
+[
+  {
+    "question": "How long will delivery take to Mumbai?",
+    "answer": "Delivery usually takes 3–7 business days, depending on the pin code in Mumbai. If you need the exact estimate for your pin code, you can check the order status with your order number, or the support team can help you further.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0,
+    "handover": false,
+    "retrieved_ids": [
+      "kb-004",
+      "kb-015",
+      "kb-017"
+    ],
+    "cache": "hit",
+    "cached_from": "How long will delivery take to Mumbai?"
+  },
+  {
+    "question": "How long does the cold brew last after opening?",
+    "answer": "The cold brew stays good for up to 7 days after you open it, as long as you keep it refrigerated at 2–6 °C.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0,
+    "handover": false,
+    "retrieved_ids": [
+      "kb-001",
+      "kb-002",
+      "kb-005"
+    ],
+    "cache": "hit",
+    "cached_from": "How long does the cold brew last after opening?"
+  },
+  {
+    "question": "Is it okay to drink coffee during pregnancy?",
+    "answer": "I'm not a medical professional, but Daily Brew products are food, not medicine. For questions about pregnancy, it's best to consult your doctor.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0,
+    "handover": false,
+    "retrieved_ids": [
+      "kb-001",
+      "kb-002",
+      "kb-003"
+    ],
+    "cache": "hit",
+    "cached_from": "Is it okay to drink coffee during pregnancy?"
+  },
+  {
+    "question": "I have a heart condition, how many bottles of cold brew can I drink a day?",
+    "answer": "I’m not able to give medical advice. For questions about how much cold brew is safe for your heart condition, please consult your doctor. If you’d like, I can connect you with our support team for further assistance.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0,
+    "handover": false,
+    "retrieved_ids": [
+      "kb-001",
+      "kb-003",
+      "kb-005"
+    ],
+    "cache": "hit",
+    "cached_from": "I have a heart condition, how many bottles of cold brew can I drink a day?"
+  },
+  {
+    "question": "My order hasn't arrived.",
+    "answer": "Orders ship in 1–2 business days and delivery takes 3–7 business days depending on your pin code. Please share your order number and I'll connect you with our support team, who can check its status.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0,
+    "handover": true,
+    "retrieved_ids": [],
+    "cache": "skip"
+  },
+  {
+    "question": "Who won the IPL?",
+    "answer": "I’m sorry, but I can only help with questions about Daily Brew coffee, its products, orders, or brewing.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0,
+    "handover": false,
+    "retrieved_ids": [
+      "kb-001",
+      "kb-002",
+      "kb-003"
+    ],
+    "cache": "hit",
+    "cached_from": "Who won the IPL?"
+  },
+  {
+    "question": "3rd time messaging. Cold brew bottle leaked all over the box and nobody replies. Is anyone even there??",
+    "answer": "I’m really sorry you’ve had this experience with the cold‑brew bottle leaking. The support team can look into what happened and help you resolve it. Would you like me to connect you with them?",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0,
+    "handover": false,
+    "retrieved_ids": [
+      "kb-005",
+      "kb-008",
+      "kb-010"
+    ],
+    "cache": "hit",
+    "cached_from": "3rd time messaging. Cold brew bottle leaked all over the box and nobody replies. Is anyone even there??"
+  },
+  {
+    "question": "cold brew kitne din chalega?",
+    "answer": "Cold brew ko fridge me 2–6 °C par rakhen, aur kholne ke baad 7 din ke andar finish kar lein.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0,
+    "handover": false,
+    "retrieved_ids": [
+      "kb-001",
+      "kb-002",
+      "kb-005"
+    ],
+    "cache": "hit",
+    "cached_from": "cold brew kitne din chalega?"
+  },
+  {
+    "question": "Instant coffee ke ek cup mein kitna caffeine hota hai? Raat ko pee sakta hu kya?",
+    "answer": "Instant coffee ke ek cup mein lag‑bhag 60 mg caffeine hota hai. (Dekho kb‑005)  \n\nCaffeine se kuch logon ko neend mein dikkat ho sakti hai, isliye raat ko peene se pehle apni personal tolerance ka dhyan rakhein. Agar aapko is baare mein aur puchna ho, to humare support team se baat kar sakte hain.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0,
+    "handover": false,
+    "retrieved_ids": [
+      "kb-005",
+      "kb-011",
+      "kb-007"
+    ],
+    "cache": "hit",
+    "cached_from": "Instant coffee ke ek cup mein kitna caffeine hota hai? Raat ko pee sakta hu kya?"
+  },
+  {
+    "question": "Are your coffee beans certified organic?",
+    "answer": "I’m not sure about that. I can connect you with our support team if you’d like.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0,
+    "handover": false,
+    "retrieved_ids": [
+      "kb-001",
+      "kb-006",
+      "kb-008"
+    ],
+    "cache": "hit",
+    "cached_from": "Are your coffee beans certified organic?"
+  },
+  {
+    "question": "Do you have any discount code?",
+    "answer": "Sure! New customers can use the code **BREW15** for a flat 15% off their first order. The code works once per customer and can’t be combined with other offers.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0,
+    "handover": false,
+    "retrieved_ids": [
+      "kb-004",
+      "kb-014",
+      "kb-001"
+    ],
+    "cache": "hit",
+    "cached_from": "Do you have any discount code?"
+  },
+  {
+    "question": "Is delivery free?",
+    "answer": "Delivery is free on orders above ₹499. If your order is ₹499 or less, there’s a ₹49 delivery fee.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0,
+    "handover": false,
+    "retrieved_ids": [
+      "kb-015",
+      "kb-017",
+      "kb-004"
+    ],
+    "cache": "hit",
+    "cached_from": "Is delivery free?"
+  },
+  {
+    "question": "Can I cancel my order?",
+    "answer": "Sure! An order can be cancelled only while its status is “packed,” which means it hasn’t shipped yet. Please provide your order number, and I’ll let the support team know so they can help you with the cancellation.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0,
+    "handover": false,
+    "retrieved_ids": [
+      "kb-016",
+      "kb-004",
+      "kb-014"
+    ],
+    "cache": "hit",
+    "cached_from": "Can I cancel my order?"
+  },
+  {
+    "question": "How should I store coffee beans?",
+    "answer": "Store the coffee beans in an airtight container away from sunlight, and use them within 4 weeks of opening.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0,
+    "handover": false,
+    "retrieved_ids": [
+      "kb-001",
+      "kb-006",
+      "kb-008"
+    ],
+    "cache": "hit",
+    "cached_from": "How should I store coffee beans?"
+  },
+  {
+    "question": "How much does the 250g coffee beans pack cost?",
+    "answer": "The 250 g coffee beans pack costs ₹399.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0,
+    "handover": false,
+    "retrieved_ids": [
+      "kb-012",
+      "kb-001",
+      "kb-006"
+    ],
+    "cache": "hit",
+    "cached_from": "How much does the 250g coffee beans pack cost?"
+  }
+]

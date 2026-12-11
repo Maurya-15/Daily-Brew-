@@ -10,7 +10,7 @@
 # "today" defaults to "as_of" in config/support.json (2026-11-28); --today 2026-11-30 overrides it.
 # It only moves the stuck-order cutoff; it does not hide orders or tickets dated after it.
 
-import csv, json, os, re, sqlite3, sys
+import csv, json, os, re, sqlite3, sys, textwrap
 from datetime import datetime, timedelta
 
 # All paths are built from this script's own folder, so the tool runs from any folder.
@@ -25,6 +25,19 @@ SQL_PHONE_BY_ORDER_ID = "SELECT customer_phone FROM orders WHERE order_id = ?"
 SQL_PHONE_BY_AWB = "SELECT customer_phone FROM orders WHERE awb = ?"
 SQL_ORDERS_BY_PHONE = "SELECT * FROM orders WHERE customer_phone = ? ORDER BY created_at DESC"
 SQL_STUCK = "SELECT * FROM orders WHERE status = 'shipped' AND created_at < ? ORDER BY created_at"
+
+
+WRAP_WIDTH = 80   # long printed lines are wrapped at this width (printing only)
+
+
+def print_wrapped(text, prefix, more_indent=""):
+    """Print text wrapped at WRAP_WIDTH. Every line starts with prefix; continuation lines
+    also get more_indent. Words are never cut in the middle."""
+    lines = textwrap.wrap(text, width=WRAP_WIDTH, initial_indent=prefix,
+                          subsequent_indent=prefix + more_indent,
+                          break_long_words=False, break_on_hyphens=False)
+    for line in lines or [prefix.rstrip()]:       # an empty text still prints its prefix
+        print(line)
 
 
 def connect():
@@ -249,20 +262,22 @@ def ticket_view(conn, ticket, today, open_counts):
 def print_ticket(view):
     t = view["ticket"]
     print("=" * 78)
-    print(f"{t['ticket_id']} | {t['channel']} | {t['created_at']} | message: \"{t['message']}\"")
+    print_wrapped(f"{t['ticket_id']} | {t['channel']} | {t['created_at']} | message: \"{t['message']}\"",
+                  "", "  ")
     if view["orders"]:
         lo = view["latest"]
         print(f"customer: {lo['customer_name']} | phone {t['customer_phone']} | {len(view['orders'])} order(s)")
-        print(f"latest order: {lo['order_id']} | {lo['created_at']} | {lo['status']} | "
-              f"{lo['courier'] or '-'} | {lo['awb'] or '-'} | {lo['items']}")
+        print_wrapped(f"latest order: {lo['order_id']} | {lo['created_at']} | {lo['status']} | "
+                      f"{lo['courier'] or '-'} | {lo['awb'] or '-'} | {lo['items']}", "", "  ")
         print(f"draft is about: {view['chosen']['order_id']} ({view['why']})")
     else:
         print(f"customer: unknown | phone {t['customer_phone']}")
     for note in view["notes"]:
-        print(f"  {note}")
+        print_wrapped(note, "  ", "  ")
     print("draft reply:")
     for line in view["draft"].split("\n"):
-        print(f"  | {line}")
+        # a bullet's continuation lines line up under its text, after the "- "
+        print_wrapped(line, "  | ", "  " if line.startswith("- ") else "")
 
 
 def open_ticket_views(conn, today):
@@ -307,8 +322,10 @@ def flags(today):
     conn = connect()
     stuck = stuck_orders(conn, today)
     print(f"today = {today.date()}")
-    print(f"\nOrders {STUCK_TEXT}: {len(stuck)}")
-    print(f"(rule: status = shipped and created_at before {stuck_cutoff(today)}; uses idx_orders_status_created)")
+    print()
+    print_wrapped(f"Orders {STUCK_TEXT}: {len(stuck)}", "")
+    print_wrapped(f"(rule: status = shipped and created_at before {stuck_cutoff(today)}; "
+                  f"uses idx_orders_status_created)", "", " ")
     print(f"{'order_id':<9} {'created_at':<19} {'days':>5} {'courier':<9} {'awb':<9} {'phone':<10} customer")
     for o in stuck:
         days = (today - datetime.fromisoformat(o["created_at"])).total_seconds() / 86400
